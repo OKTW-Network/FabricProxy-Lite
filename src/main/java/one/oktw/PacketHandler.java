@@ -52,11 +52,11 @@ class PacketHandler {
             }
 
             if (config.getHackEarlySend()) {
-                ((ServerLoginPacketListenerAccessor) handler).setAuthenticatedProfile(profile);
+                ((ServerLoginPacketListenerAccessor) handler).setResolvedUserProfile(profile);
                 handler.handleHello(new ServerboundHelloPacket(profile.name(), profile.id()));
             }
 
-            ((ServerLoginPacketListenerAccessor) handler).setAuthenticatedProfile(profile);
+            ((ServerLoginPacketListenerAccessor) handler).setResolvedUserProfile(profile);
         }));
     }
 }
