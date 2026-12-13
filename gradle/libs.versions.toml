@@ -4,11 +4,11 @@ java = "25"
 minecraft = "26.4"
 
 # Check on https://fabricmc.net/develop
-fabric_loom="1.19-SNAPSHOT"
-fabric_loader="0.20.1"
-fabric_api="0.169.3+26.4"
+fabric_loom = "1.19-SNAPSHOT"
+fabric_loader = "0.20.1"
+fabric_api = "0.169.3+26.4"
 
-toml4j="0.7.2"
+toml4j = "0.7.2"
 
 [plugins]
 fabric_loom = { id = "net.fabricmc.fabric-loom", version.ref = "fabric_loom" }
