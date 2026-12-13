@@ -29,7 +29,7 @@ public class ServerLoginPacketListener_EarlySendPacket {
 
     @Inject(method = "handleHello", at = @At(value = "HEAD"), cancellable = true)
     private void earlySend(ServerboundHelloPacket packet, CallbackInfo ci) {
-        if (resolvedUserProfile != null) return; // Already receive profile form velocity.
+        if (resolvedUserProfile != null) return; // Already received profile from velocity.
 
         ServerLoginNetworkAddon addon = (ServerLoginNetworkAddon) ((PacketListenerExtensions) this).getAddon();
         connection.send(addon.createPacket(PLAYER_INFO_CHANNEL, PLAYER_INFO_PACKET));
