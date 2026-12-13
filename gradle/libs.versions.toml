@@ -1,5 +1,5 @@
 [versions]
-project = "2.12.0"
+project = "2.13.0"
 java = "25"
 minecraft = "26.4"
 
