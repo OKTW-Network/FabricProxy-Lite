@@ -25,11 +25,11 @@ public class ServerLoginPacketListener_EarlySendPacket {
     private Connection connection;
     @Shadow
     @Nullable
-    private GameProfile authenticatedProfile;
+    private GameProfile resolvedUserProfile;
 
     @Inject(method = "handleHello", at = @At(value = "HEAD"), cancellable = true)
     private void earlySend(ServerboundHelloPacket packet, CallbackInfo ci) {
-        if (authenticatedProfile != null) return; // Already receive profile form velocity.
+        if (resolvedUserProfile != null) return;
 
         ServerLoginNetworkAddon addon = (ServerLoginNetworkAddon) ((PacketListenerExtensions) this).getAddon();
         connection.send(addon.createPacket(PLAYER_INFO_CHANNEL, PLAYER_INFO_PACKET));
