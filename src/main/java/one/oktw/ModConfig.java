@@ -62,7 +62,7 @@ public class ModConfig {
             String envSecretFile = System.getenv("FABRIC_PROXY_SECRET_FILE");
             if (envSecretFile != null) {
                 try {
-                    config.secret = Files.readString(Path.of(envSecretFile));
+                    config.secret = String.join("", Files.readAllLines(Path.of(envSecretFile)));
                 } catch (IOException e) {
                     LogManager.getLogger().error("Unable to read secret file {}: {}", envSecretFile, e);
                 }
